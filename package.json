@@ -2,6 +2,7 @@
     "name": "vue-sandpile",
     "version": "2.0.6",
     "description": "A javascript implementation of the Abelian sandpile model using Canvas, Vue and Vuex.",
+    "type": "module",
     "repository": {
         "type": "git",
         "url": "https://github.com/robinmalburn/vue-sandpile.git"
@@ -21,18 +22,18 @@
     "license": "MIT",
     "dependencies": {
         "pinia": "^4.1.0",
-        "vue": "^3.5.44",
+        "vue": "^3.5.46",
         "vue-color": "^3.3.3"
     },
     "devDependencies": {
-        "@vitejs/plugin-vue": "^6.0.10",
-        "@vue/compiler-sfc": "^3.5.44",
-        "vite": "^8.3.5"
+        "@vitejs/plugin-vue": "^6.0.11",
+        "@vue/compiler-sfc": "^3.5.46",
+        "vite": "^8.4.0"
     },
     "engines": {
         "runtime": {
             "name": "node",
-            "version": "^24.22.2",
+            "version": "^24.23.0",
             "onFail": "download"
         }
     },
@@ -44,7 +45,7 @@
         },
         "packageManager": {
             "name": "pnpm",
-            "version": "12.16.1",
+            "version": "12.25.1",
             "onFail": "warn"
         }
     }
