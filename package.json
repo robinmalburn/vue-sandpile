@@ -22,18 +22,18 @@
     "license": "MIT",
     "dependencies": {
         "pinia": "^4.1.0",
-        "vue": "^3.5.46",
+        "vue": "^3.5.47",
         "vue-color": "^3.3.3"
     },
     "devDependencies": {
-        "@vitejs/plugin-vue": "^6.0.11",
-        "@vue/compiler-sfc": "^3.5.46",
-        "vite": "^8.4.0"
+        "@vitejs/plugin-vue": "^6.1.1",
+        "@vue/compiler-sfc": "^3.5.47",
+        "vite": "^8.4.3"
     },
     "engines": {
         "runtime": {
             "name": "node",
-            "version": "^24.23.0",
+            "version": "^24.24.0",
             "onFail": "download"
         }
     },
@@ -45,7 +45,7 @@
         },
         "packageManager": {
             "name": "pnpm",
-            "version": "12.25.1",
+            "version": "12.29.0",
             "onFail": "warn"
         }
     }
