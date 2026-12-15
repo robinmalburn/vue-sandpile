@@ -6,6 +6,11 @@ Simple implementation of the [Abelian sandpile model](https://en.wikipedia.org/w
 
 You can see a demo of the latest build of this project [here](https://robinmalburn.github.io/vue-sandpile)
 
+## Tests
+
+- Run `pnpm test` for a single run of the test suite.
+- Run `pnpm run test:watch` to rerun affected tests as you edit.
+
 ## License
 
 Released under [MIT License](./LICENSE)

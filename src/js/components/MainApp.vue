@@ -62,7 +62,8 @@ import ControlGroupSand from "./ControlGroupSand.vue";
 import ControlGroupHeatMap from "./ControlGroupHeatMap.vue";
 import ControlGroupCanvas from "./ControlGroupCanvas.vue";
 import MenuCollapsible from "./MenuCollapsible.vue";
-import { pixelToCoord, coordToPixel } from "../utilities.js";
+import { topple } from "../sandpile.js";
+import { coordToPixel } from "../utilities.js";
 import { mapState, mapActions } from "pinia";
 import { useCanvasStore } from "../stores/canvas";
 import { useHeatmapStore } from "../stores/heatmap";
@@ -218,44 +219,7 @@ export default {
                 });
             }
 
-            this.$_topple();
-        },
-        $_topple() {
-            let nextSand = Array.from(this.sand);
-
-            this.sand.forEach((grains, idx) => {
-                if (grains >= 4) {
-                    nextSand[idx] = nextSand[idx] - 4;
-
-                    let { x, y } = pixelToCoord(idx, this.cols);
-
-                    if (x > 0) {
-                        let siblingIdx = coordToPixel(x - 1, y, this.cols);
-
-                        nextSand[siblingIdx] = nextSand[siblingIdx] + 1;
-                    }
-
-                    if (x < this.cols - 1) {
-                        let siblingIdx = coordToPixel(x + 1, y, this.cols);
-
-                        nextSand[siblingIdx] = nextSand[siblingIdx] + 1;
-                    }
-
-                    if (y > 0) {
-                        let siblingIdx = coordToPixel(x, y - 1, this.cols);
-
-                        nextSand[siblingIdx] = nextSand[siblingIdx] + 1;
-                    }
-
-                    if (y < this.rows - 1) {
-                        let siblingIdx = coordToPixel(x, y + 1, this.cols);
-
-                        nextSand[siblingIdx] = nextSand[siblingIdx] + 1;
-                    }
-                }
-            });
-
-            this.setSand(nextSand);
+            this.setSand(topple(this.sand, this.cols, this.rows));
         },
         $_loop() {
             requestAnimationFrame(() => {
